@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fa08fd86ef8e881932d24b27640a367a547ea0f261cf9560ab81dd3bbf5af389",
-      "source": {
-        "revision": "a20b998411c165d019614b607ce7e0fc1f1fdaeb",
-        "path": "README.md",
-        "sha256": "d9f9f553f2c3c9260c30b716daaea216da9c8769e95c9fbc30766590fe056655",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Conjecture One dot Three in Section One, printed page 597.",
-        "prior_credit": "Takahiro Hasebe and Shuhei Tsujie established the all-weak rooted-tree case. Section Four explains that the all-strict case is equivalent. Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proved distinguishability within the recursively defined class in Theorem Four dot Four, including fair rooted trees."
-      },
       "reading": {
         "en": {
           "statement": "For a labeled poset $(P,\\omega)$, the partition enumerator is\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\nThe sum runs over all maps $f:P\\to\\mathbb{Z}_{>0}$ that are nondecreasing on every cover and strictly increasing on every strict cover.\n\nThe conjecture asserts that for every two finite labeled rooted-tree posets $(P,\\omega)$ and $(Q,\\eta)$, equality\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$$\n\nimplies that there is a poset isomorphism from $P$ to $Q$ preserving the strict or weak mark of each cover.",
@@ -37,7 +23,45 @@
           "title": "偏序分拆枚举函数区分有标号根树",
           "value": "该猜想询问完整的分拆枚举函数能否同时确定根树的偏序结构和每条覆盖边的严格或弱标记。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "单点根树满足两个根条件，唯一标号的覆盖边条件为空。空偏序集无法给出根见证。允许同一父节点的两条边一严一弱，并允许使用带间隔的颜色。遗漏的颜色对应指数零。",
+        "correspondence": {
+          "conclusion": "存在从 P 到 Q 的偏序同构。每条覆盖边在这个同构下的像与原边同为严格或同为弱。",
+          "correspondence": "Target 第 4 至 17 行构造覆盖关系、无向 Hasse 图与根条件。第 18 至 23 行按颜色原像大小计数，约定 Lean 颜色 c 对应论文变量 x_(c+1)。第 24 至 29 行独立量化两个有限偏序和标号，以全体系数相等为前提，要求存在保留每条覆盖边标记的偏序同构。https://github.com/lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees/blob/a20b998411c165d019614b607ce7e0fc1f1fdaeb/lean/targets/proposition/Target.lean#L4-L29",
+          "definitions": "第 2.2 节定义 2.3 给出正整数值的 (P,ω)-分拆，并说明可逐覆盖边检查。其后定义严格与弱覆盖边，以及保留覆盖边标记的有标号偏序同构。式 (3) 按各正整数的原像大小给出单项式权重。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6",
+          "hypotheses": "P 和 Q 独立取遍有限偏序集，ω 和 η 各自取遍相应顶点集到连续整数标号的双射。两边的无向 Hasse 图均为树，各有唯一极小元。给定这两组对象，假设完整分拆枚举函数相等。",
+          "reviewer": "site-review-JIrsV8uM1xuyWa9riZ32_TBdscuAEPtAL4CnUpeExDQ",
+          "scope": "审查覆盖修订 1 的猜想 1.3、论文定义、登记归功与随附 Target 实施件。论文第 4 节区分 Hasebe–Tsujie 的统一标记情形、定理 4.4 的递归类 C，以及任意严格和弱标记的根树。第 5.1 节点名二叉根树作为子情形，第 5.4 节问题 5.5 比较所有取向的染色拟对称函数多重集。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=11 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=12 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=13 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20",
+          "source_statement": "Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 在《Quasisymmetric functions distinguishing trees》第 1 节猜想 1.3 断言 K_(P,ω) 区分无向 Hasse 图为树且有唯一极小元的有标号偏序集。题句在印刷页 597（PDF 页 4），树与根的约定在前一页。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib。命题使用有限类型、偏序、简单图树、有限支撑函数、自然数基数、集合子类型与偏序同构。静态对应论证使用有限偏序的饱和链、整数标号和颜色的平移、有限纤维计数及形式幂级数的系数唯一性。",
+        "domains": "两个有限偏序集的大小各自独立。根为唯一极小元。标号可为任意双射，分拆的论文值域为正整数，Lean 以自然数从零起编同一组变量。单项式指数是自然数上的任意有限支撑自然数函数。",
+        "evidence": {
+          "audit_sha256": "a97db3b2c51e0001c7ee8be3b060794cd061e8c548d0efd301205072e2aea75f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c598f7ad7c7eedd0abc5ca8162100fefac1dccc830e88272a8e3ca066e942ed"
+        },
+        "nonvacuity": "取两个单点偏序集，任一单色一次单项式的系数均为一，唯一偏序同构满足结论。两边也可取同一三点根叉，令根标号为二，两子节点标为一和三，两条覆盖边分别为严格和弱。",
+        "preparer": "site-publication-a20b998411c165d019614b607ce7e0fc1f1fdaeb",
+        "reviewer": "site-review-JIrsV8uM1xuyWa9riZ32_TBdscuAEPtAL4CnUpeExDQ",
+        "source_sha256": "d9f9f553f2c3c9260c30b716daaea216da9c8769e95c9fbc30766590fe056655",
+        "target_digest": "fa08fd86ef8e881932d24b27640a367a547ea0f261cf9560ab81dd3bbf5af389"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Conjecture One dot Three in Section One, printed page 597.",
+        "path": "README.md",
+        "prior_credit": "Takahiro Hasebe and Shuhei Tsujie established the all-weak rooted-tree case. Section Four explains that the all-strict case is equivalent. Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proved distinguishability within the recursively defined class in Theorem Four dot Four, including fair rooted trees.",
+        "revision": "a20b998411c165d019614b607ce7e0fc1f1fdaeb",
+        "sha256": "d9f9f553f2c3c9260c30b716daaea216da9c8769e95c9fbc30766590fe056655"
+      },
+      "state": "ready",
+      "target_digest": "fa08fd86ef8e881932d24b27640a367a547ea0f261cf9560ab81dd3bbf5af389"
     }
   }
 }
