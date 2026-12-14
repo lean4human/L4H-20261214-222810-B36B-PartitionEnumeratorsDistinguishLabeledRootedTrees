@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "可先选取基数不同的 P 和 Q，等枚举将在后续前提中约束基数。单点上的标号双射唯一。",
+      "clause": "finite-labeled-posets",
+      "conclusion": "任一有限有标号偏序都可通过有限顶点编号把结构与标号一并搬运到相应 Fin 类型。覆盖关系、计数与同构由双射搬运，因此 Type 层级足以表达论文的全部有限对象。",
+      "definitions": "若顶点数为 n，Fin n 表示零至 n−1。标号双射与标签后继 i ↦ i+1 复合恰得到论文到 [n] 的标号双射，并保留标签次序。",
+      "dependencies": "Fintype.card 给出有限类型大小，Equiv 表示标号双射，Fin 上的次序与后继后的整数次序相同。",
+      "hypotheses": "有限性与偏序结构随类型参数给定。根条件在两个独立标号之后分别假设，允许任意两种顶点表示。",
+      "nonvacuity": "在两点链上，两个排列分别给出全弱与全严标记，均在标号量词范围内。",
+      "quantifiers": "P 和 Q 为两个独立全称变量，各自带 Fintype 和 PartialOrder 实例。ω 与 η 随各自类型全称量化。",
+      "scope_and_credit": "逐字证据为 README 第 11 行与 Target 第 24 至 25 行。有限有标号偏序的说明见三位论文作者第 2.2 节。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空类型缺少 r。三点偏序 a < c、b < c 的无向 Hasse 图为树，却有两个极小元，故根条件为假。",
+      "clause": "rooted-tree-hypotheses",
+      "conclusion": "唯一极小元正是论文的根。它小于等于每个顶点，树中从根到各点的路径沿覆盖方向向上，因此根位于偏序底部。",
+      "definitions": "cover a b 要求 a < b 且两者之间没有第三个元素。hasseGraph 以任一方向的覆盖作为邻接，得到论文的无向 Hasse 图。IsTree 表示该图为树。",
+      "dependencies": "覆盖关系取自严格偏序，Hasse 图邻接对称且无自环。根用存在唯一量词表示，有限性保证下降终止。",
+      "hypotheses": "树条件与唯一极小元用合取表达，两边都须满足。有限偏序中，每个元素向下到达一个极小元。极小元唯一时，每条这样的下降过程终止于同一个根。",
+      "nonvacuity": "单点图连通且无环，其唯一顶点为极小元。三点根叉 r < a、r < b 也满足两个合取条件。",
+      "quantifiers": "分别对已选定的 P 和 Q 施加 rooted。每个 rooted 要求唯一一个 r，使全部 v 均满足 ¬ v < r。",
+      "scope_and_credit": "逐字证据为 README 第 23 行与 Target 第 17 行。覆盖和图见 Target 第 4 至 15 行，两个根前提见第 26 行。论文第 1 节定义树与唯一极小元，第 4.1 节说明以底部为根。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相等的标签在覆盖边上不可能出现。弱边可有相等函数值，也可严格递增。",
+      "clause": "cover-marks",
+      "conclusion": "严格覆盖边要求严格递增，弱覆盖边容许等值。任一树上指定的边标记可实现为标号双射。按每条边所要求的标签大小方向定向，底图无环使定向无环，取拓扑次序即可给出标号。",
+      "definitions": "ω(a) > ω(b) 与 label b < label a 表示相同标签逆序。覆盖两端不同，标号为单射，故两端标签不同。线序三歧性使严格与弱覆盖标记互斥且穷尽。",
+      "dependencies": "标号双射的单射性、Fin 的线序以及 Lean 自然数的严格与非严格次序。",
+      "hypotheses": "每条覆盖边要求 f a ≤ f b。标签逆序时还要求 f a < f b。",
+      "nonvacuity": "三点根叉给根标号二，两子节点分别标一、三。给根值零，两子节点分别赋一、零，两条边一严一弱且条件均成立。",
+      "quantifiers": "对每个分拆候选 f，遍历所有顶点对，对每个覆盖 a ≺ b 施加条件。",
+      "scope_and_credit": "逐字证据为 README 第 23 行与 Target 第 22 行。术语见论文印刷页 599，允许混合标记见印刷页 604。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点上任一颜色均合法。若链上仅一条覆盖边为严格，跨过这条边的可比端点函数值仍严格增长。",
+      "clause": "admissible-maps",
+      "conclusion": "沿饱和链应用覆盖非降性即得端点非降。若端点标签逆序，链上至少一次标签下降，否则全链标签严格上升，与端点次序矛盾。该边有严格的函数值增长，因而端点也严格增长。可比对条件限制到覆盖边即得反向蕴含。",
+      "definitions": "逐点使用 f ↦ f+1，把 Lean 的自然数值与论文正整数值建立双射。逆映射逐点减一，保留 ≤ 和 <。",
+      "dependencies": "有限性保证饱和链与线性扩展存在，自然数后继是到正整数的保序双射。",
+      "hypotheses": "定义 2.3 对全部可比对 a < b 给出非降条件，并在标签逆序时要求严格递增。对有限偏序中任意 a < b 选取一条从 a 到 b 的饱和链。",
+      "nonvacuity": "任取有限偏序的一条线性扩展，按扩展次序给不同整数颜色，就得到沿全部覆盖边严格递增的合法分拆。",
+      "quantifiers": "给定任意有限 V、标号和指数向量，计数遍历全部函数 f : V → ℕ，并在每条覆盖边上检查相应两个关系。",
+      "scope_and_credit": "逐字证据为 README 第 9 行与 Target 第 20 至 22 行。定义 2.3 及作者关于覆盖边表述的说明跨印刷页 598 至 599。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "支撑之外指数为零，所有相应原像必须为空。总次数不等于 |V| 时没有符合指数的映射，系数为零。",
+      "clause": "monomial-coefficients",
+      "conclusion": "满足固定指数的所有 f 构成从有限 V 到有限支撑集的函数空间的子集，因此 Nat.card 给出真实的有限计数。颜色重编号给出 Lean 子类型与式 (3) 中贡献该单项式的分拆之间的双射。",
+      "definitions": "m 指定单项式中 x_(c+1) 的指数。论文里函数 g=f+1 的颜色 c+1 原像与 Lean 里 f 的颜色 c 原像通过恒等顶点映射对应。",
+      "dependencies": "有限支撑、有限函数空间、子类型的 Nat.card，以及同一个单项式在式 (3) 中每出现一次即贡献一。",
+      "hypotheses": "若顶点 v 的颜色为 c，则该颜色的纤维含 v，因而 m(c) ≥ 1。满足指定指数的 f 只取值于 m 的有限支撑。",
+      "nonvacuity": "两点弱链在 m(0)=2 且其余指数为零时计入唯一的常值分拆，系数为一。两点严链同一系数为零。",
+      "quantifiers": "对每个 m : ℕ →₀ ℕ，计数要求所有 c ∈ ℕ 的颜色纤维大小都等于 m(c)。",
+      "scope_and_credit": "逐字证据为 README 第 7 行与 Target 第 23 行，计数定义从第 18 行开始。原文按颜色原像大小赋权，见印刷页 599 式 (3)。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "带任意大颜色和有间隔的指数向量仍在量词内。零向量对非空根树给出零系数。",
+      "clause": "enumerator-equality",
+      "conclusion": "形式幂级数按每个单项式的系数唯一确定，故该全称等式与完整的 K_(P,ω)=K_(Q,η) 等价。合法线性扩展分拆提供非零项，且每个非零项总次数为顶点数，所以相等也推出两侧顶点数相同。",
+      "definitions": "c ↦ c+1 在全部自然数索引和全部正整数索引之间建立双射，诱导两个有限支撑指数集合之间的双射。",
+      "dependencies": "变量重编号、单项式系数的逐项判等及有限偏序线性扩展。",
+      "hypotheses": "两侧对每种指数独立计数。每个指数的两侧计数均有限，允许任意颜色位置及中间的零指数。",
+      "nonvacuity": "任意两棵单点根树的系数均在每个一次单项式上为一，在其余单项式上为零，故前提成立。",
+      "quantifiers": "对固定的两对有标号偏序，前提量化同一个任意有限支撑指数 m，并比较两侧对应系数。",
+      "scope_and_credit": "逐字证据为 README 第 13 行与 Target 第 27 行。比较完整 K 的猜想见印刷页 597，枚举式见印刷页 599。印刷页 613 还给出主特化版本的反例。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点同构的覆盖量词为空。唯一极小元由偏序同构映到唯一极小元。不可比元素的实际标号可以不同，例如 r<a、r<b、b<c 的根树上，交换 a 与 b 的整数标签二和三仍可保留所有弱标记。",
+      "clause": "marked-order-isomorphism",
+      "conclusion": "双条件使严格标记在 e 和逆映射下都传递。标签单射使弱标记恰为严格标记的补集，故弱标记也双向传递。这正是论文采用的有标号偏序同构。反向亦有分拆计数守恒，因为与 e 或其逆复合保持覆盖不等式与各颜色的原像大小。",
+      "definitions": "P ≃o Q 是双向保序的双射，因其与逆映射都保持严格次序，也会保持并反映覆盖。若像之间有中间点，逆像会成为原覆盖之间的中间点。",
+      "dependencies": "偏序同构的反射性与双射性、覆盖定义以及标号线序的三歧性。",
+      "hypotheses": "对给定覆盖 a ≺ b，ω b < ω a 判别原边为严格，η (e b) < η (e a) 判别像边为严格。",
+      "nonvacuity": "上述四点根树若根标一且 c 标四，两种标号分别让 a、b 标二、三和三、二。两种分拆条件相同，恒等偏序同构保留全部边标记。",
+      "quantifiers": "在任意满足前提的 P、Q、ω、η 下，存在一个偏序同构 e，同时满足 P 的每条覆盖边的标记等价。",
+      "scope_and_credit": "逐字证据为 README 第 15 行与 Target 第 28 至 29 行。论文作者在印刷页 599 以严格及弱边集合定义同构，并用这一含义陈述猜想 1.3。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c598f7ad7c7eedd0abc5ca8162100fefac1dccc830e88272a8e3ca066e942ed",
+  "repository": "lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees",
+  "reviewer_operation": "site-review-JIrsV8uM1xuyWa9riZ32_TBdscuAEPtAL4CnUpeExDQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees 的管理详情与审查上下文均指向修订 1。review-envelope.json 返回 HTTP 200，其正文等于 review-context.json，状态为 awaiting_review。管理详情的题号、revision、publishedRevision 和仓库与冻结坐标相符。README 第 1、5 至 15、19、23 行逐字包含登记标题、陈述、出处和假设。实施目录 publication-request.json 中的同名核心字段、四项引用及 targetRegistration 与完整登记一致，原有中文题面、定义和出处也一致。管理详情另为双语增加学科标签，preview 的引用是完整登记引用的投影。Target.lean 的 1319 字节含末尾换行，与登记的 leanStatement、实施目录的 Target.lean 及出版请求的 leanStatement 全部相等。重算的 SHA-256 为 fa08fd86ef8e881932d24b27640a367a547ea0f261cf9560ab81dd3bbf5af389。https://github.com/lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees/blob/a20b998411c165d019614b607ce7e0fc1f1fdaeb/README.md https://github.com/lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees/blob/a20b998411c165d019614b607ce7e0fc1f1fdaeb/lean/targets/proposition/Target.lean\n\n固定期刊 PDF 的 SHA-256 为 61562443afd2f4e1a2f9cc24ade35e06a82609c514df6f8ee7bb9db2f5b12e5c，与两份来源标识一致。由 PDF 提取的布局文本与随附 paper.txt 逐字节相同。期刊正文首页署名 Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara。印刷页 597 的原题为 “Conjecture 1.3. K₍P,ω₎(x) distinguishes labeled posets that are rooted trees.” 印刷页 596 说明树和唯一极小元，598 至 599 页给出任意标号双射、定义 2.3 的两个分拆条件、覆盖边版本、有标号同构和式 (3)。因此原题的全称量词涵盖任意两棵有限有标号根树，前提是完整枚举相等，结论的等价关系是保留覆盖边标记的偏序同构。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6\n\n第 4 节记载问题受 Hasebe–Tsujie [12, Problem 6.2] 启发，并将全严格及等价的全弱根树情形归于他们。Aval、Djenabou 和 McNamara 报告检查至十个元素，且在定理 4.4 证明了定义 4.2 的递归类 C 中任意两个对象的等价式，包括两棵公平根树。公平要求同一父节点的所有出边同标，猜想 1.3 则允许父节点同时有严格和弱出边。第 4 节报告完整猜想尚未解决，§5.1 继续列为主要开放猜想并点名二叉根树子情形。图 8 是一般有标号树的反例。§5.4 的问题 5.5 与同篇论文的固定 dossier 比较染色拟对称函数的取向多重集，涉及的团队声明 AvalOrientationMultiset.result 对应档案中的另一永久题号 L4H-20261210-192524-4C57-ChromaticQuasisymmetricOrientationMultisetsDistinguishTrees。本题登记的四项引文、原作者与部分结果归功均对应上述来源。本次结论依据所给固定论文、实施件及对 Lean 命题的静态对照。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=11 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=12 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=13 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20 https://doi.org/10.1007/s10801-017-0761-7\n\n实际接受的格式以所给 Remark 3 第 2 项目录的 request.json、response.json、after.json 和 disclosure.json 交叉核对。response 为 HTTP 200，after 的状态为 submitted 且 revision 从 1 到 2，disclosure 记录 accepted 和 HTTP 200。参考请求移除 agentDisclosure 后按键排序、紧凑序列化、以 UTF-8 编码所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与 disclosure 的 requestDigest 一致。本件沿用同一字段与类型，包括双语纯文本 reading、逐字摘录与 Lean 片段、以 clause 对应 id 的数学审计，以及 supported 与 matches 的枚举值。",
+  "source_digest": "d9f9f553f2c3c9260c30b716daaea216da9c8769e95c9fbc30766590fe056655",
+  "target_id": "proposition"
+}
