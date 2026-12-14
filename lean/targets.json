@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fa08fd86ef8e881932d24b27640a367a547ea0f261cf9560ab81dd3bbf5af389",
+      "source": {
+        "revision": "a20b998411c165d019614b607ce7e0fc1f1fdaeb",
+        "path": "README.md",
+        "sha256": "d9f9f553f2c3c9260c30b716daaea216da9c8769e95c9fbc30766590fe056655",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Conjecture One dot Three in Section One, printed page 597.",
+        "prior_credit": "Takahiro Hasebe and Shuhei Tsujie established the all-weak rooted-tree case. Section Four explains that the all-strict case is equivalent. Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proved distinguishability within the recursively defined class in Theorem Four dot Four, including fair rooted trees."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a labeled poset $(P,\\omega)$, the partition enumerator is\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\nThe sum runs over all maps $f:P\\to\\mathbb{Z}_{>0}$ that are nondecreasing on every cover and strictly increasing on every strict cover.\n\nThe conjecture asserts that for every two finite labeled rooted-tree posets $(P,\\omega)$ and $(Q,\\eta)$, equality\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$$\n\nimplies that there is a poset isomorphism from $P$ to $Q$ preserving the strict or weak mark of each cover.",
+          "title": "Partition enumerators distinguish labeled rooted trees",
+          "value": "The conjecture asks whether the full partition enumerator determines both the rooted-tree order and the strict or weak marks on its covers."
+        },
+        "zh": {
+          "statement": "有标号偏序集 $(P,\\omega)$ 的分拆枚举函数为\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\n求和遍及所有映射 $f:P\\to\\mathbb{Z}_{>0}$，其中 $f$ 沿每条覆盖边非降，沿每条严格覆盖边严格递增。\n\n猜想断言，对任意两个有限有标号根树偏序集 $(P,\\omega)$ 和 $(Q,\\eta)$，若\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x}),$$\n\n则存在从 $P$ 到 $Q$ 的偏序同构，保留每条覆盖边的严格或弱标记。",
+          "title": "偏序分拆枚举函数区分有标号根树",
+          "value": "该猜想询问完整的分拆枚举函数能否同时确定根树的偏序结构和每条覆盖边的严格或弱标记。"
+        }
+      }
+    }
+  }
 }
