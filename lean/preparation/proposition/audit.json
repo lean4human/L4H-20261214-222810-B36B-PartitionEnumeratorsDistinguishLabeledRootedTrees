@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton has one labeling. Empty carriers are quantified but fail the unique minimal element premise below.",
+      "clause": "finite-posets-and-labelings",
+      "conclusion": "The isomorphism relates the two input orders and the cover marks induced by their chosen labels.",
+      "definitions": "A Fintype supplies finite vertices, a PartialOrder supplies the order, and the equivalence to Fin of the cardinality supplies the bijective labels. Adding one to each Fin label gives the paper’s range and preserves comparisons.",
+      "dependencies": "Mathlib finite types, partial orders, Fin and type equivalences.",
+      "hypotheses": "Rootedness and enumerator equality are subsequent premises for the independently quantified labeled posets.",
+      "nonvacuity": "A rooted chain admits both its increasing and decreasing labelings, so the quantifiers allow both kinds of cover.",
+      "quantifiers": "Two independently chosen finite carriers, partial orders and bijective labelings. Each label range uses its own carrier size.",
+      "scope_and_credit": "The paper’s labeling paragraph in Section 2.2, printed page 598, specifies a bijection to the initial interval of positive integers. Transport to finite representatives places the full mathematical domain in Lean Type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier has no root. A singleton is a tree with a unique root. A disconnected Hasse graph, a Hasse cycle or multiple minimal elements prevents rootedness.",
+      "clause": "rooted-hasse-graphs",
+      "conclusion": "These premises fix the domain of the reconstruction implication on both sides.",
+      "definitions": "The cover predicate tests strict order with no strictly intermediate vertex. The undirected adjacency is the disjunction of the two cover directions. Rootedness is IsTree together with exactly one vertex having no strict predecessor.",
+      "dependencies": "Mathlib SimpleGraph.IsTree and the local cover and Hasse graph definitions. The symmetry and looplessness fields are proofs.",
+      "hypotheses": "Both Hasse graphs are trees and both orders have a unique minimal element. On a finite poset that element is least.",
+      "nonvacuity": "A singleton and every finite chain with its usual order satisfy rootedness.",
+      "quantifiers": "Apply the same rooted predicate to each of the two carriers. The minimality condition ranges over every vertex of that carrier.",
+      "scope_and_credit": "Section 1 at the foot of printed page 596 defines the tree and root conditions for Conjecture 1.3. Definition 2.3 and its discussion on pp. 598–599 identify Hasse edges with covers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no covers on a singleton. Equality of values is allowed on a weak cover, and a strict cover excludes equality.",
+      "clause": "strict-and-weak-covers",
+      "conclusion": "These rules assign each admissible partition to its coefficient and determine the cover marks that the final order isomorphism preserves.",
+      "definitions": "A strict cover has the larger label at its lower endpoint. Since labels are injective and comparable, the other possible label ordering marks a weak cover.",
+      "dependencies": "The local cover definition, order on Fin labels and order on natural-number values.",
+      "hypotheses": "On every cover the partition is weakly increasing, with a strict increase required when label b is less than label a.",
+      "nonvacuity": "A root labeled 2 with two children labeled 1 and 3 gives one strict and one weak cover in a rooted tree.",
+      "quantifiers": "Every upward cover of either input is tested against the labeling of that input.",
+      "scope_and_credit": "The strict and weak edge conventions are on printed page 599. Arbitrary bijective labels permit mixed covers, including mixed covers from a single parent as in the example here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tests on a singleton are vacuous, so each positive value yields a singleton partition.",
+      "clause": "english-partition-rule",
+      "conclusion": "Admissible maps correspond bijectively to the maps in Definition 2.3. Conversely, the conditions of Definition 2.3 imply the cover tests by restriction.",
+      "definitions": "Map Lean value k to paper value k+1. The shift is an order isomorphism onto the positive integers. For any comparable pair, a saturated chain exists in a finite poset. Weak inequalities compose along it, and a label descent between its endpoints forces a descent on at least one cover of the chain.",
+      "dependencies": "Finiteness of the poset, injectivity and linear order of the labels, and the shift between value ranges.",
+      "hypotheses": "A map is admissible when it is nondecreasing on each cover and strictly increasing on each descending-label cover.",
+      "nonvacuity": "Assign increasing ranks in a linear extension of the finite order. This gives an admissible map for every labeling.",
+      "quantifiers": "The counted maps range over all functions on the finite carrier. The cover property ranges over every ordered pair of vertices.",
+      "scope_and_credit": "Definition 2.3, printed pp. 598–599, explicitly gives the equivalent cover formulation. The value shift implements the same admissibility rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exponent vector of total degree different from the carrier cardinality has coefficient zero. The all-zero vector has coefficient zero on a rooted tree. For a singleton, a monomial consisting of one variable to the first power has coefficient one.",
+      "clause": "english-enumerator-formula",
+      "conclusion": "The subtype cardinality is the monomial coefficient in the full series, so the coefficient function recovers the entire enumerator.",
+      "definitions": "Equation (3) uses one factor for each variable, with exponent the cardinality of its inverse image. The Lean coefficient counts exactly the maps giving that monomial after Lean index k is identified with paper variable x_(k+1).",
+      "dependencies": "Mathlib finitely supported functions and Nat.card for the map subtype and the fibers. Finiteness of the carrier and support justifies the natural-number counts.",
+      "hypotheses": "The carrier is finite and the map conditions are the cover conditions of Definition 2.3. The specified multiplicity must hold even outside the support, where it is zero.",
+      "nonvacuity": "A linear extension provides an admissible map and hence a positive coefficient. Each map counted for fixed exponents takes values in their finite support, so the subtype is finite despite the unrestricted color alphabet.",
+      "quantifiers": "For each finitely supported exponent vector, count all admissible maps with the specified fiber cardinality at every natural-number index.",
+      "scope_and_credit": "Section 2.2 equation (3), printed page 599, is the formula source. The indexed product in the frozen English README expresses the same product displayed using inverse images in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct sizes cannot yield equal series because each series is nonzero and homogeneous of its own carrier size. The implication imposes no size bound or same-size premise.",
+      "clause": "english-equality-hypothesis",
+      "conclusion": "Full coefficient equality triggers the existence of a cover-mark-preserving order isomorphism.",
+      "definitions": "Equality of formal series is equality of the coefficient at every monomial. The uniform shift of variable indices transports every monomial bijectively on both sides.",
+      "dependencies": "Equation (3), finite-support exponents and the coefficient function defined in the target.",
+      "hypotheses": "Both posets are rooted trees and all corresponding coefficients agree.",
+      "nonvacuity": "Taking the same labeled tree on both sides yields coefficient equality. Relabeling without altering cover marks also preserves the counted maps.",
+      "quantifiers": "For each pair of finite labeled rooted-tree posets the hypothesis ranges over every finitely supported exponent vector in the same countably infinite alphabet.",
+      "scope_and_credit": "Conjecture 1.3 uses the full series. The paper gives a counterexample for principal specialization immediately before Section 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For singletons the cover test is vacuous and the unique order isomorphism supplies the conclusion.",
+      "clause": "english-marked-isomorphism",
+      "conclusion": "The underlying orders agree up to isomorphism, and corresponding strict and weak marks agree in both directions. The required label data are the marks induced on covers.",
+      "definitions": "An order isomorphism sends covers bijectively to covers because it and its inverse preserve the order and strictly intermediate elements. Strict marks agree by the biconditional. Weak marks agree because distinct labels are comparable and every cover has exactly one mark.",
+      "dependencies": "Mathlib order isomorphisms, the local cover predicate and the comparison of Fin labels.",
+      "hypotheses": "The conclusion follows under both rootedness premises and equality of all coefficients.",
+      "nonvacuity": "The identity isomorphism of a mixed-mark rooted tree preserves each of its marks, including its strict and weak covers.",
+      "quantifiers": "There exists an order isomorphism from the first carrier to the second under which every cover of the first carrier satisfies the displayed biconditional.",
+      "scope_and_credit": "The definition of labeled-poset isomorphism on printed page 599 identifies labelings through the marks they induce on corresponding covers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点树允许任意一个正整数值。次数与顶点数不同的单项式系数为零。",
+      "clause": "chinese-enumerator-formula",
+      "conclusion": "按原像大小计数得到每个单项式的系数，与论文式 (3) 及英文题面的枚举函数一致。",
+      "definitions": "“非降”和“严格递增”分别对应值的弱不等式和严格不等式。Lean 的自然数 k 对应题面的正整数 k+1。",
+      "dependencies": "论文第 598–599 页定义 2.3 及覆盖边等价表述、第 599 页式 (3)、Lean 的 Nat.card 与有限支集指数。",
+      "hypotheses": "每条覆盖边均要求非降，严格覆盖边还要求严格递增。固定指数后，像集包含于指数的有限支集。",
+      "nonvacuity": "给有限偏序任选一个线性扩张，并用其中的顺序给顶点赋值，可得到合格映射。",
+      "quantifiers": "中文题面遍历定义域为 P、值域为正整数的所有合格映射。每个指数向量记录每个值的原像大小。",
+      "scope_and_credit": "中文原始 LaTeX 显示公式与英文相同。两种语言共用 README 中对根树、双射标号和严格及弱覆盖边的定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点树符合根树条件。空偏序缺少根，不能满足前提。允许同一父顶点带有不同标记的子边。",
+      "clause": "chinese-distinguishing-claim",
+      "conclusion": "偏序同构保留每条对应覆盖边的严格或弱标记，与论文第 599 页的有标号偏序同构定义一致。",
+      "definitions": "根树由无向 Hasse 图为树且有唯一极小元素定义。中文等式的两边及变量与英文相同，公式末尾的逗号衔接“则存在”。",
+      "dependencies": "Lean 的 rooted、coefficient、偏序同构，以及英文与中文题面共用的术语定义。",
+      "hypotheses": "两侧都是有标号根树，且分拆枚举函数相等。Lean 对每个有限支集的指数向量逐一比较系数。",
+      "nonvacuity": "取同一棵带混合标记的根树为两侧，枚举函数相等，恒等同构保留覆盖边标记。",
+      "quantifiers": "“任意两个”对应对两个有限偏序和各自双射标号的全称量化。“存在”对应从 P 到 Q 的同构。",
+      "scope_and_credit": "命题对应 Aval、Djenabou 和 McNamara 论文第 597 页猜想 1.3。补充的定义来自第 596 页和第 598–599 页。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2d810e3acd64ef8018df47cd5a81d2a589dd950b6202b8be42d6c0ec2d062d1",
+  "repository": "lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees",
+  "reviewer_operation": "site-review-b6NHlbw06nwrmxzEQw4CPI0vSoY2tcyKm67VnGNC1GU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed p. 597, Conjecture 1.3 states that the labeled partition enumerator distinguishes labeled posets that are rooted trees. The prior page defines a tree by its Hasse diagram and a rooted tree by its unique minimal element. Section 2.2 on pp. 598–599 supplies finite bijective labels, Definition 2.3 and its equivalent cover formulation, the strict and weak mark rules, the definition of labeled-poset isomorphism, and the enumerator in equation (3). Together these specify the whole implication in README.md lines 5–15 and 37–47, with the shared definitions at line 23. The raw enumerator displays are identical in English and Chinese, and the equality displays have identical mathematical content. Target.lean lines 4–31 give all these definitions, hypotheses and the conclusion. The cover tests extend along saturated chains because an endpoint label descent forces a descending cover. The positive-integer reindexing gives a bijection of admissible maps of each prescribed weight and a bijection of all finite exponent vectors. For a fixed vector the map subtype is finite since all its images lie in the finite support. Thus Nat.card gives the actual monomial multiplicity, and agreement at every exponent vector is exactly equality of the full series. Order isomorphisms carry covers bijectively and the strictness biconditional also preserves weak marks. Section 4 on p. 604 explicitly confirms arbitrary mixtures of marks on rooted trees. The conjecture’s domain includes rooted trees beyond the uniform cases, the class C of Theorem 4.4 and the reported check up to ten vertices. Question 5.5, the subject of the dossier, forms a multiset of the directed chromatic quasisymmetric functions defined in Definition 2.1, equation (2). Conjecture 1.3 uses the partition enumerator in equation (3). Comparing the two target files byte for byte after inserting one constructor line in each of symm and loopless reproduces the corrected file exactly. These proof fields establish properties of the same adjacency, so proof irrelevance leaves the underlying graph and rootedness conditions identical. The target SHA-256 agrees with the frozen review context. The conclusions of this review concern the supplied source text.",
+  "source_digest": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2",
+  "target_id": "proposition"
+}
