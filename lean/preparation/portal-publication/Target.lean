@@ -6,9 +6,11 @@ def wishpool_target_prop : Prop :=
   let hasseGraph (V : Type) [PartialOrder V] : SimpleGraph V :=
     { Adj := fun a b => cover V a b ∨ cover V b a
       symm := by
+        constructor
         intro a b h
         exact h.elim Or.inr Or.inl
       loopless := by
+        constructor
         intro a h
         rcases h with h | h
         · exact (lt_irrefl a) h.1
