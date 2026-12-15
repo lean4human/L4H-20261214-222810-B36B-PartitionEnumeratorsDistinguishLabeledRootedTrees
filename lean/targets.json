@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ccf518c85c120aa0f77bab9d051cfa8b2e2d527911f0868923cdfde228ca227f",
-      "source": {
-        "revision": "e703d6e883c772aeeb0b913c0401ef5dbdddecb7",
-        "path": "README.md",
-        "sha256": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Conjecture One dot Three in Section One, printed page 597.",
-        "prior_credit": "Takahiro Hasebe and Shuhei Tsujie established the all-weak rooted-tree case. Section Four explains that the all-strict case is equivalent. Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proved distinguishability within the recursively defined class in Theorem Four dot Four, including fair rooted trees."
-      },
       "reading": {
         "en": {
           "statement": "For a labeled poset $(P,\\omega)$, the partition enumerator is\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\nThe sum runs over all maps $f:P\\to\\mathbb{Z}_{>0}$ that are nondecreasing on every cover and strictly increasing on every strict cover.\n\nThe conjecture asserts that for every two finite labeled rooted-tree posets $(P,\\omega)$ and $(Q,\\eta)$, equality\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$$\n\nimplies that there is a poset isomorphism from $P$ to $Q$ preserving the strict or weak mark of each cover.",
@@ -37,7 +23,45 @@
           "title": "偏序分拆枚举函数区分有标号根树",
           "value": "该猜想询问完整的分拆枚举函数能否同时确定根树的偏序结构和每条覆盖边的严格或弱标记。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The unique minimal element premise excludes empty carriers and allows singletons. Fixed exponent vectors admit only maps into their finite support. The zero vector and vectors of the wrong total degree have zero coefficient for a nonempty tree.",
+        "correspondence": {
+          "conclusion": "There is an order isomorphism preserving the strictness biconditional at every cover. The bijection of covers and the dichotomy of distinct labels then preserve both cover marks.",
+          "correspondence": "In both README languages, the enumerator is equation (3) written as an indexed product of variables raised to fiber cardinalities. Both equality displays compare the two full series. The map k ↦ k+1 identifies Lean label ranks and partition values with the paper’s respective positive ranges and transports exponent vectors via the same variable indexing.",
+          "definitions": "Covers are strict comparisons without an intermediate element. The undirected cover graph must be a tree and the poset must have exactly one minimal element. Strict covers descend in the bijective labeling. Equation (3) sums the monomials of the maps satisfying the weak and strict cover conditions.",
+          "hypotheses": "Take any two finite partial orders, with arbitrary bijective labels and rooted-tree Hasse diagrams. Require equality of the full partition enumerators, represented by equality at every finitely supported monomial exponent vector.",
+          "reviewer": "site-review-b6NHlbw06nwrmxzEQw4CPI0vSoY2tcyKm67VnGNC1GU",
+          "scope": "The target includes every finite labeled rooted tree and permits arbitrary strict and weak covers. The uniform cases, fair trees, the broader class C and computations up to ten vertices are partial results or checks mentioned by the paper. The orientation-multiset dossier concerns the paper’s Question 5.5. The two constructor insertions implement symmetry and looplessness proof fields and preserve the whole proposition.",
+          "source_statement": "Conjecture 1.3, Section 1, printed p. 597 of Quasisymmetric functions distinguishing trees, asserts that the labeled partition enumerator distinguishes labeled posets that are rooted trees. The previous page defines rooted trees. Definition 2.3 and its continuation, labeled isomorphism and equation (3) are on printed pp. 598–599."
+        },
+        "dependencies": "The target imports Mathlib and defines covers, the Hasse graph, rootedness and coefficients locally. Its graph data are the symmetric closure of covers. Symmetry swaps the two disjuncts and looplessness uses irreflexivity of strict order. This is a static source review.",
+        "domains": "The two finite orders and their cardinalities are independent. Quantifying in Lean Type covers all finite posets up to transport along an equivalence with Fin of the corresponding size. Each label is a bijection. Map values range over all naturals and exponents over all finitely supported functions from naturals to naturals.",
+        "evidence": {
+          "audit_sha256": "dcb39dfedcbffc6ffc6b726c2176793f45cf830d877ecde4a5746bc649058d57",
+          "owner_pull_request": 2,
+          "proposal_sha256": "c2d810e3acd64ef8018df47cd5a81d2a589dd950b6202b8be42d6c0ec2d062d1"
+        },
+        "nonvacuity": "There are rooted trees with mixed covers from one parent. Every labeled finite poset has a strict increasing rank map from a linear extension, so its enumerator has a nonzero coefficient. Each labeled tree has equal coefficients to itself.",
+        "preparer": "site-publication-e703d6e883c772aeeb0b913c0401ef5dbdddecb7",
+        "reviewer": "site-review-b6NHlbw06nwrmxzEQw4CPI0vSoY2tcyKm67VnGNC1GU",
+        "source_sha256": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2",
+        "target_digest": "ccf518c85c120aa0f77bab9d051cfa8b2e2d527911f0868923cdfde228ca227f"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Conjecture One dot Three in Section One, printed page 597.",
+        "path": "README.md",
+        "prior_credit": "Takahiro Hasebe and Shuhei Tsujie established the all-weak rooted-tree case. Section Four explains that the all-strict case is equivalent. Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proved distinguishability within the recursively defined class in Theorem Four dot Four, including fair rooted trees.",
+        "revision": "e703d6e883c772aeeb0b913c0401ef5dbdddecb7",
+        "sha256": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2"
+      },
+      "state": "ready",
+      "target_digest": "ccf518c85c120aa0f77bab9d051cfa8b2e2d527911f0868923cdfde228ca227f"
     }
   }
 }
