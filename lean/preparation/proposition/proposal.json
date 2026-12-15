@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The labeling $\\omega$ is an arbitrary bijection $P\\to\\{1,\\ldots,|P|\\}$.",
+      "id": "finite-posets-and-labelings",
+      "lean_fragment": "  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite poset $P$ is a rooted tree when its undirected Hasse diagram is a tree and $P$ has a unique minimal element.",
+      "id": "rooted-hasse-graphs",
+      "lean_fragment": "  let cover (V : Type) [PartialOrder V] (a b : V) : Prop :=\n    a < b ∧ ¬ ∃ c : V, a < c ∧ c < b\n  let hasseGraph (V : Type) [PartialOrder V] : SimpleGraph V :=\n    { Adj := fun a b => cover V a b ∨ cover V b a\n      symm := by\n        constructor\n        intro a b h\n        exact h.elim Or.inr Or.inl\n      loopless := by\n        constructor\n        intro a h\n        rcases h with h | h\n        · exact (lt_irrefl a) h.1\n        · exact (lt_irrefl a) h.1 }\n  let rooted (V : Type) [PartialOrder V] : Prop :=\n    (hasseGraph V).IsTree ∧ (∃! r : V, ∀ v : V, ¬ v < r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cover $a\\prec_P b$ is strict when $\\omega(a)>\\omega(b)$ and weak when $\\omega(a)<\\omega(b)$. The same definitions apply to $Q$ and $\\eta$.",
+      "id": "strict-and-weak-covers",
+      "lean_fragment": "      (∀ a b : V, cover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum runs over all maps $f:P\\to\\mathbb{Z}_{>0}$ that are nondecreasing on every cover and strictly increasing on every strict cover.",
+      "id": "english-partition-rule",
+      "lean_fragment": "    Nat.card { f : V → ℕ //\n      (∀ a b : V, cover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a labeled poset $(P,\\omega)$, the partition enumerator is\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$",
+      "id": "english-enumerator-formula",
+      "lean_fragment": "  let coefficient (V : Type) [Fintype V] [PartialOrder V]\n      (label : V ≃ Fin (Fintype.card V)) (exponents : ℕ →₀ ℕ) : ℕ :=\n    Nat.card { f : V → ℕ //\n      (∀ a b : V, cover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧\n      (∀ color : ℕ, Nat.card { v : V // f v = color } = exponents color) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every two finite labeled rooted-tree posets $(P,\\omega)$ and $(Q,\\eta)$, equality\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$$",
+      "id": "english-equality-hypothesis",
+      "lean_fragment": "  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),\n    rooted P → rooted Q →\n    (∀ exponents : ℕ →₀ ℕ, coefficient P ω exponents = coefficient Q η exponents) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "implies that there is a poset isomorphism from $P$ to $Q$ preserving the strict or weak mark of each cover.",
+      "id": "english-marked-isomorphism",
+      "lean_fragment": "    ∃ e : P ≃o Q, ∀ a b : P, cover P a b →\n      (ω b < ω a ↔ η (e b) < η (e a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "有标号偏序集 $(P,\\omega)$ 的分拆枚举函数为\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\n求和遍及所有映射 $f:P\\to\\mathbb{Z}_{>0}$，其中 $f$ 沿每条覆盖边非降，沿每条严格覆盖边严格递增。",
+      "id": "chinese-enumerator-formula",
+      "lean_fragment": "  let coefficient (V : Type) [Fintype V] [PartialOrder V]\n      (label : V ≃ Fin (Fintype.card V)) (exponents : ℕ →₀ ℕ) : ℕ :=\n    Nat.card { f : V → ℕ //\n      (∀ a b : V, cover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧\n      (∀ color : ℕ, Nat.card { v : V // f v = color } = exponents color) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "猜想断言，对任意两个有限有标号根树偏序集 $(P,\\omega)$ 和 $(Q,\\eta)$，若\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x}),$$\n\n则存在从 $P$ 到 $Q$ 的偏序同构，保留每条覆盖边的严格或弱标记。",
+      "id": "chinese-distinguishing-claim",
+      "lean_fragment": "  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),\n    rooted P → rooted Q →\n    (∀ exponents : ℕ →₀ ℕ, coefficient P ω exponents = coefficient Q η exponents) →\n    ∃ e : P ≃o Q, ∀ a b : P, cover P a b →\n      (ω b < ω a ↔ η (e b) < η (e a))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e703d6e883c772aeeb0b913c0401ef5dbdddecb7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full conjecture as reconstruction of a mark-preserving order isomorphism from equality of the complete monomial coefficient functions. The two inserted constructor tactics address proof fields of the same undirected Hasse graph.",
+      "credit": "Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proposed Conjecture 1.3 in Quasisymmetric functions distinguishing trees, Algebraic Combinatorics 6 (2023), 595–614, printed p. 597. Hasebe and Tsujie established the all-weak case, equivalent to the all-strict case as discussed in Section 4. The paper’s Theorem 4.4 proves distinguishability within the recursively defined class C, which includes fair rooted trees. https://doi.org/10.5802/alco.273",
+      "motivation": "The partition enumerator records order-preserving maps and the strictness prescribed by a labeling. The conjecture asks whether that information determines a rooted tree as a poset with marked covers.",
+      "statement": "For a labeled poset $(P,\\omega)$, the partition enumerator is\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\nThe sum runs over all maps $f:P\\to\\mathbb{Z}_{>0}$ that are nondecreasing on every cover and strictly increasing on every strict cover.\n\nThe conjecture asserts that for every two finite labeled rooted-tree posets $(P,\\omega)$ and $(Q,\\eta)$, equality\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$$\n\nimplies that there is a poset isomorphism from $P$ to $Q$ preserving the strict or weak mark of each cover.",
+      "title": "Partition enumerators distinguish labeled rooted trees"
+    },
+    "zh": {
+      "contribution": "冻结命题用完整的单项式系数函数表达猜想。从所有对应系数相等推出保留覆盖边标记的偏序同构。两处 constructor 插入仅涉及同一无向 Hasse 图的证明字段。",
+      "credit": "Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 在《Quasisymmetric functions distinguishing trees》（Algebraic Combinatorics，2023 年，第 6 卷，第 595–614 页）的第 597 页提出猜想 1.3。Hasebe 和 Tsujie 证明了全弱情形。论文第 4 节说明它与全严格情形等价，定理 4.4 证明了递归定义的类 C 内的可区分性，其中包含公平根树。 https://doi.org/10.5802/alco.273",
+      "motivation": "分拆枚举函数记录保序映射以及标号给出的严格性条件。猜想询问这些信息能否确定带有覆盖边标记的根树偏序集。",
+      "statement": "有标号偏序集 $(P,\\omega)$ 的分拆枚举函数为\n\n$$K_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\geq 1} x_i^{\\lvert\\{a\\in P\\mid f(a)=i\\}\\rvert}.$$\n\n求和遍及所有映射 $f:P\\to\\mathbb{Z}_{>0}$，其中 $f$ 沿每条覆盖边非降，沿每条严格覆盖边严格递增。\n\n猜想断言，对任意两个有限有标号根树偏序集 $(P,\\omega)$ 和 $(Q,\\eta)$，若\n\n$$K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x}),$$\n\n则存在从 $P$ 到 $Q$ 的偏序同构，保留每条覆盖边的严格或弱标记。",
+      "title": "偏序分拆枚举函数区分有标号根树"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222810-B36B-PartitionEnumeratorsDistinguishLabeledRootedTrees",
+  "review_scope": {
+    "boundary_cases": "The unique minimal element premise excludes empty carriers and allows singletons. Fixed exponent vectors admit only maps into their finite support. The zero vector and vectors of the wrong total degree have zero coefficient for a nonempty tree.",
+    "correspondence": {
+      "conclusion": "There is an order isomorphism preserving the strictness biconditional at every cover. The bijection of covers and the dichotomy of distinct labels then preserve both cover marks.",
+      "correspondence": "In both README languages, the enumerator is equation (3) written as an indexed product of variables raised to fiber cardinalities. Both equality displays compare the two full series. The map k ↦ k+1 identifies Lean label ranks and partition values with the paper’s respective positive ranges and transports exponent vectors via the same variable indexing.",
+      "definitions": "Covers are strict comparisons without an intermediate element. The undirected cover graph must be a tree and the poset must have exactly one minimal element. Strict covers descend in the bijective labeling. Equation (3) sums the monomials of the maps satisfying the weak and strict cover conditions.",
+      "hypotheses": "Take any two finite partial orders, with arbitrary bijective labels and rooted-tree Hasse diagrams. Require equality of the full partition enumerators, represented by equality at every finitely supported monomial exponent vector.",
+      "reviewer": "site-review-b6NHlbw06nwrmxzEQw4CPI0vSoY2tcyKm67VnGNC1GU",
+      "scope": "The target includes every finite labeled rooted tree and permits arbitrary strict and weak covers. The uniform cases, fair trees, the broader class C and computations up to ten vertices are partial results or checks mentioned by the paper. The orientation-multiset dossier concerns the paper’s Question 5.5. The two constructor insertions implement symmetry and looplessness proof fields and preserve the whole proposition.",
+      "source_statement": "Conjecture 1.3, Section 1, printed p. 597 of Quasisymmetric functions distinguishing trees, asserts that the labeled partition enumerator distinguishes labeled posets that are rooted trees. The previous page defines rooted trees. Definition 2.3 and its continuation, labeled isomorphism and equation (3) are on printed pp. 598–599."
+    },
+    "dependencies": "The target imports Mathlib and defines covers, the Hasse graph, rootedness and coefficients locally. Its graph data are the symmetric closure of covers. Symmetry swaps the two disjuncts and looplessness uses irreflexivity of strict order. This is a static source review.",
+    "domains": "The two finite orders and their cardinalities are independent. Quantifying in Lean Type covers all finite posets up to transport along an equivalence with Fin of the corresponding size. Each label is a bijection. Map values range over all naturals and exponents over all finitely supported functions from naturals to naturals.",
+    "nonvacuity": "There are rooted trees with mixed covers from one parent. Every labeled finite poset has a strict increasing rank map from a linear extension, so its enumerator has a nonzero coefficient. Each labeled tree has equal coefficients to itself.",
+    "preparer": "site-publication-e703d6e883c772aeeb0b913c0401ef5dbdddecb7",
+    "reviewer": "site-review-b6NHlbw06nwrmxzEQw4CPI0vSoY2tcyKm67VnGNC1GU",
+    "source_sha256": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2",
+    "target_digest": "ccf518c85c120aa0f77bab9d051cfa8b2e2d527911f0868923cdfde228ca227f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "Conjecture One dot Three in Section One, printed page 597.",
+    "path": "README.md",
+    "prior_credit": "Takahiro Hasebe and Shuhei Tsujie established the all-weak rooted-tree case. Section Four explains that the all-strict case is equivalent. Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara proved distinguishability within the recursively defined class in Theorem Four dot Four, including fair rooted trees.",
+    "revision": "e703d6e883c772aeeb0b913c0401ef5dbdddecb7",
+    "sha256": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2"
+  },
+  "source_digest": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2",
+  "sources": {
+    "README.md": {
+      "sha256": "ee96debf259beafc564a16bfd34f927d3522fa4fe9731ffa09152ee1cfc7aec2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cover (V : Type) [PartialOrder V] (a b : V) : Prop :=\n    a < b ∧ ¬ ∃ c : V, a < c ∧ c < b\n  let hasseGraph (V : Type) [PartialOrder V] : SimpleGraph V :=\n    { Adj := fun a b => cover V a b ∨ cover V b a\n      symm := by\n        constructor\n        intro a b h\n        exact h.elim Or.inr Or.inl\n      loopless := by\n        constructor\n        intro a h\n        rcases h with h | h\n        · exact (lt_irrefl a) h.1\n        · exact (lt_irrefl a) h.1 }\n  let rooted (V : Type) [PartialOrder V] : Prop :=\n    (hasseGraph V).IsTree ∧ (∃! r : V, ∀ v : V, ¬ v < r)\n  let coefficient (V : Type) [Fintype V] [PartialOrder V]\n      (label : V ≃ Fin (Fintype.card V)) (exponents : ℕ →₀ ℕ) : ℕ :=\n    Nat.card { f : V → ℕ //\n      (∀ a b : V, cover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧\n      (∀ color : ℕ, Nat.card { v : V // f v = color } = exponents color) }\n  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),\n    rooted P → rooted Q →\n    (∀ exponents : ℕ →₀ ℕ, coefficient P ω exponents = coefficient Q η exponents) →\n    ∃ e : P ≃o Q, ∀ a b : P, cover P a b →\n      (ω b < ω a ↔ η (e b) < η (e a))\n",
+    "state": "preparing",
+    "target_digest": "ccf518c85c120aa0f77bab9d051cfa8b2e2d527911f0868923cdfde228ca227f"
+  },
+  "target_id": "proposition"
+}
